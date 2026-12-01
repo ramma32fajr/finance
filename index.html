@@ -2,14 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PERSONAL FINANCE</title>
   
   <!-- Konfigurasi PWA / Fullscreen iOS -->
   <link rel="manifest" href="manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Personal Finance">
 
   <!-- Icon SVG (Favicon & Apple Touch Icon) -->
@@ -23,15 +23,14 @@
       width: 100%;
       height: 100%;
       background-color: #f8fafc;
-      overflow: hidden; /* Mencegah scroll ganda */
       font-family: system-ui, -apple-system, sans-serif;
     }
 
     .iframe-container {
       width: 100%;
-      height: 100dvh; /* Menggunakan dvh agar pas di mobile browser */
-      overflow: hidden;
+      height: 100dvh;
       position: relative;
+      -webkit-overflow-scrolling: touch;
     }
 
     iframe {
@@ -41,7 +40,6 @@
       border: none;
     }
 
-    /* Layar tunggu saat aplikasi loading */
     #loading-screen {
       position: fixed;
       inset: 0;
@@ -52,7 +50,7 @@
       justify-content: center;
       gap: 14px;
       background-color: #f8fafc;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     #loading-screen.hidden {
@@ -64,6 +62,7 @@
     .logo-pulse {
       width: 110px;
       height: 110px;
+      will-change: transform;
       animation: pulseLogo 1.6s ease-in-out infinite;
     }
 
@@ -71,7 +70,6 @@
       width: 100%;
       height: 100%;
       display: block;
-      filter: drop-shadow(0 12px 24px rgba(79, 70, 229, 0.25));
     }
 
     .loading-text {
@@ -87,44 +85,31 @@
         transform: scale(1);
       }
       50% {
-        transform: scale(1.06);
+        transform: scale(1.05);
       }
     }
   </style>
 </head>
 <body>
-  <!-- Background / Splash Screen saat loading -->
   <div id="loading-screen" aria-label="Memuat aplikasi">
     <div class="logo-pulse">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
         <defs>
-          <!-- Gradasi latar belakang ungu ke indigo -->
           <linearGradient id="vaultBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#8b5cf6"/>
             <stop offset="100%" stop-color="#4f46e5"/>
           </linearGradient>
-
-          <!-- Masking agar lubang roda putar & gagang tembus transparan ke gradasi latar -->
           <mask id="vaultCutout">
             <rect width="120" height="120" fill="white"/>
-            <!-- Lubang luar roda kunci -->
             <circle cx="54" cy="59" r="16.5" fill="black"/>
-            <!-- Bagian tengah roda kunci tetap putih -->
             <circle cx="54" cy="59" r="8.5" fill="white"/>
-            <!-- Lubang gagang tuas di kanan -->
             <circle cx="80" cy="53" r="4.6" fill="black"/>
             <rect x="78.6" y="55" width="2.8" height="15.5" rx="1.4" fill="black"/>
           </mask>
         </defs>
-
-        <!-- Kotak membulat (squircle) -->
         <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#vaultBgGrad)"/>
-
-        <!-- Badan brankas putih dengan potongan lubang -->
         <g mask="url(#vaultCutout)" fill="#ffffff">
-          <!-- Bodi utama brankas -->
           <rect x="31" y="36" width="58" height="46" rx="7"/>
-          <!-- Kaki kiri & kanan -->
           <rect x="39" y="80" width="10" height="6" rx="2.5"/>
           <rect x="71" y="80" width="10" height="6" rx="2.5"/>
         </g>
@@ -153,13 +138,11 @@
       loadingScreen.classList.add('hidden');
     }
 
-    // Hilangkan layar tunggu saat iframe selesai memuat
     iframe.addEventListener('load', () => {
-      setTimeout(hideLoading, 300);
+      setTimeout(hideLoading, 200);
     });
 
-    // Pengaman jika event load terlewat atau koneksi lambat
-    setTimeout(hideLoading, 12000);
+    setTimeout(hideLoading, 10000);
   </script>
 </body>
 </html>
