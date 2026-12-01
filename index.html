@@ -2,35 +2,32 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
   <title>PERSONAL FINANCE</title>
   
   <!-- Konfigurasi PWA / Fullscreen iOS -->
   <link rel="manifest" href="manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Personal Finance">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ramma32fajr/finance/refs/heads/main/favico.png">
 
-  <!-- Icon SVG (Favicon & Apple Touch Icon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E%3Cdefs%3E%3ClinearGradient id='vaultBgGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3Cmask id='vaultCutout'%3E%3Crect width='120' height='120' fill='white'/%3E%3Ccircle cx='54' cy='59' r='16.5' fill='black'/%3E%3Ccircle cx='54' cy='59' r='8.5' fill='white'/%3E%3Ccircle cx='80' cy='53' r='4.6' fill='black'/%3E%3Crect x='78.6' y='55' width='2.8' height='15.5' rx='1.4' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Crect x='4' y='4' width='112' height='112' rx='28' fill='url(%23vaultBgGrad)'/%3E%3Cg mask='url(%23vaultCutout)' fill='%23ffffff'%3E%3Crect x='31' y='36' width='58' height='46' rx='7'/%3E%3Crect x='39' y='80' width='10' height='6' rx='2.5'/%3E%3Crect x='71' y='80' width='10' height='6' rx='2.5'/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E%3Cdefs%3E%3ClinearGradient id='vaultBgGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3Cmask id='vaultCutout'%3E%3Crect width='120' height='120' fill='white'/%3E%3Ccircle cx='54' cy='59' r='16.5' fill='black'/%3E%3Ccircle cx='54' cy='59' r='8.5' fill='white'/%3E%3Ccircle cx='80' cy='53' r='4.6' fill='black'/%3E%3Crect x='78.6' y='55' width='2.8' height='15.5' rx='1.4' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Crect x='4' y='4' width='112' height='112' rx='28' fill='url(%23vaultBgGrad)'/%3E%3Cg mask='url(%23vaultCutout)' fill='%23ffffff'%3E%3Crect x='31' y='36' width='58' height='46' rx='7'/%3E%3Crect x='39' y='80' width='10' height='6' rx='2.5'/%3E%3Crect x='71' y='80' width='10' height='6' rx='2.5'/%3E%3C/g%3E%3C/svg%3E" />
-
+  <link rel="icon" href="https://raw.githubusercontent.com/ramma32fajr/finance/refs/heads/main/wallet.png" />
   <style>
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #eee;
+      overflow: hidden; /* Mencegah scroll ganda */
     }
 
     .iframe-container {
       width: 100%;
-      height: 100dvh;
-      position: relative;
-      -webkit-overflow-scrolling: touch;
+      height: 100dvh; /* Menggunakan dvh agar pas di mobile browser */
+      overflow: hidden;
     }
 
     iframe {
@@ -39,85 +36,9 @@
       height: 100%;
       border: none;
     }
-
-    #loading-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background-color: #f8fafc;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    #loading-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .logo-pulse {
-      width: 110px;
-      height: 110px;
-      will-change: transform;
-      animation: pulseLogo 1.6s ease-in-out infinite;
-    }
-
-    .logo-pulse svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .loading-text {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #4f46e5;
-    }
-
-    @keyframes pulseLogo {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.05);
-      }
-    }
   </style>
 </head>
 <body>
-  <div id="loading-screen" aria-label="Memuat aplikasi">
-    <div class="logo-pulse">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
-        <defs>
-          <linearGradient id="vaultBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#8b5cf6"/>
-            <stop offset="100%" stop-color="#4f46e5"/>
-          </linearGradient>
-          <mask id="vaultCutout">
-            <rect width="120" height="120" fill="white"/>
-            <circle cx="54" cy="59" r="16.5" fill="black"/>
-            <circle cx="54" cy="59" r="8.5" fill="white"/>
-            <circle cx="80" cy="53" r="4.6" fill="black"/>
-            <rect x="78.6" y="55" width="2.8" height="15.5" rx="1.4" fill="black"/>
-          </mask>
-        </defs>
-        <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#vaultBgGrad)"/>
-        <g mask="url(#vaultCutout)" fill="#ffffff">
-          <rect x="31" y="36" width="58" height="46" rx="7"/>
-          <rect x="39" y="80" width="10" height="6" rx="2.5"/>
-          <rect x="71" y="80" width="10" height="6" rx="2.5"/>
-        </g>
-      </svg>
-    </div>
-    <div class="loading-text">Memuat Personal Finance...</div>
-  </div>
-
   <div class="iframe-container">
     <iframe
       id="app"
@@ -129,20 +50,5 @@
       allow="fullscreen; camera; microphone; display-capture; geolocation;">
     </iframe>
   </div>
-
-  <script>
-    const iframe = document.getElementById('app');
-    const loadingScreen = document.getElementById('loading-screen');
-
-    function hideLoading() {
-      loadingScreen.classList.add('hidden');
-    }
-
-    iframe.addEventListener('load', () => {
-      setTimeout(hideLoading, 200);
-    });
-
-    setTimeout(hideLoading, 10000);
-  </script>
 </body>
 </html>
